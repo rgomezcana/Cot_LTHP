@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cotizador LTH Apodaca Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:#0A2240; --azul2:#12345c; --acento:#F5A623; --acento2:#E8931A; --blanco:#F8F5EF;
+  --gris1:#EAE7E0; --gris2:#C8C4BC; --gris3:#8A8680; --verde:#1B7A4A; --verde2:#dcfce7;
+  --rojo:#C0392B; --rojo2:#fee2e2; --amarillo:#92400E; --amarillo2:#fef3c7;
+  --card:#ffffff; --shadow:0 20px 50px rgba(0,0,0,.18);
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"DM Sans",sans-serif; color:var(--blanco); background:linear-gradient(180deg,var(--azul),#08192f 100%); }
+.header { position:sticky; top:0; z-index:50; backdrop-filter: blur(8px); background:rgba(10,34,64,.88); border-bottom:1px solid rgba(255,255,255,.08); }
+.header-inner { max-width:1180px; margin:0 auto; padding:16px 18px; display:flex; align-items:center; gap:14px; }
+.logo { width:42px; height:42px; border-radius:12px; background:var(--acento); color:var(--azul); display:grid; place-items:center; font-weight:800; font-family:"Syne",sans-serif; }
+.brand h1 { margin:0; font-size:16px; font-family:"Syne",sans-serif; }
+.brand p { margin:2px 0 0; color:var(--gris2); font-size:12px; }
+.spacer { flex:1; }
+.pill { border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:8px 12px; font-size:12px; background:rgba(255,255,255,.04); color:var(--blanco); }
+.layout { max-width:1180px; margin:0 auto; padding:22px 18px 34px; display:grid; grid-template-columns: 390px 1fr; gap:18px; }
+.panel { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:24px; box-shadow:var(--shadow); }
+.left { padding:18px; position:sticky; top:84px; height:fit-content; }
+.section-title { margin:4px 0 14px; font-family:"Syne",sans-serif; font-size:20px; }
+.muted { color:var(--gris2); font-size:13px; line-height:1.5; }
+.grid { display:grid; gap:12px; }
+.grid.two { grid-template-columns:1fr 1fr; }
+label { display:block; font-size:12px; color:var(--gris2); margin:0 0 7px; font-weight:600; }
+input, select, textarea, button { font-family:inherit; }
+.input, select { width:100%; background:#fff; color:#0f172a; border:1px solid #d6d3d1; border-radius:14px; padding:13px 14px; font-size:14px; }
+.input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acento); box-shadow:0 0 0 4px rgba(245,166,35,.15); }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.btn { border:none; border-radius:14px; padding:13px 16px; cursor:pointer; font-weight:700; transition:.15s ease; font-size:14px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+.btn:hover { transform:translateY(-1px); }
+.btn.primary { background:var(--acento); color:var(--azul); }
+.btn.secondary { background:#fff; color:var(--azul); }
+.btn.dark { background:#132d50; color:#fff; border:1px solid rgba(255,255,255,.08); }
+.small { font-size:12px; padding:10px 12px; border-radius:12px; }
+.switch { display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px 14px; margin-top:14px; }
+.switch input { width:18px; height:18px; }
+.right { padding:18px; min-height:70vh; }
+.banner { background:linear-gradient(135deg, rgba(245,166,35,.18), rgba(255,255,255,.06)); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:18px; margin-bottom:16px; }
+.banner h2 { margin:0 0 8px; font-family:"Syne",sans-serif; font-size:22px; }
+.cards { display:grid; gap:14px; }
+.card { background:var(--card); color:#0f172a; border-radius:22px; overflow:hidden; box-shadow:var(--shadow); }
+.card-head { background:var(--azul); color:#fff; padding:16px 18px; display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+.card-head h3 { margin:0; font-size:18px; font-family:"Syne",sans-serif; }
+.card-head .sub { color:#dbeafe; font-size:13px; margin-top:4px; }
+.card-body { padding:18px; }
+.badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.badge { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:7px 10px; font-size:12px; font-weight:700; }
+.b-green { background:var(--verde2); color:#166534; }
+.b-yellow { background:var(--amarillo2); color:var(--amarillo); }
+.b-red { background:var(--rojo2); color:#991b1b; }
+.b-blue { background:#dbeafe; color:#1d4ed8; }
+.products { display:grid; gap:12px; margin-top:14px; }
+.product { border:1px solid #e7e5e4; border-radius:18px; padding:14px; display:grid; grid-template-columns: 1fr auto; gap:14px; align-items:center; }
+.product:hover { border-color:#fdba74; background:#fffaf2; }
+.p-name { font-weight:800; font-family:"Syne",sans-serif; font-size:15px; color:var(--azul); }
+.p-desc { color:#57534e; font-size:12px; margin-top:3px; line-height:1.45; }
+.p-right { text-align:right; min-width:170px; }
+.price { font-size:24px; font-weight:800; color:var(--azul); }
+.price-sub { font-size:12px; color:#78716c; margin-top:3px; }
+.meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.meta .mini { font-size:11px; border-radius:999px; padding:6px 8px; background:#f5f5f4; color:#44403c; }
+.notice { border-left:4px solid #f59e0b; background:#fffbeb; color:#92400e; padding:12px 14px; border-radius:12px; margin-top:14px; font-size:13px; line-height:1.5; }
+.notice.danger { border-left-color:#ef4444; background:#fef2f2; color:#991b1b; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.empty { text-align:center; padding:50px 20px; color:var(--gris2); border:1px dashed rgba(255,255,255,.18); border-radius:22px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+.kpi { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px; }
+.kpi b { display:block; font-size:18px; color:#fff; }
+.kpi span { font-size:12px; color:var(--gris2); }
+.footer-note { color:var(--gris3); font-size:12px; margin-top:14px; line-height:1.5; }
+.quote-area { width:100%; min-height:110px; margin-top:12px; }
+.hidden { display:none !important; }
+@media (max-width: 980px) { .layout { grid-template-columns:1fr; } .left { position:static; } .kpis { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 680px) { .grid.two, .product { grid-template-columns:1fr; } .p-right { text-align:left; min-width:0; } .header-inner { align-items:flex-start; flex-wrap:wrap; } .kpis { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo">LTH</div>
+      <div class="brand">
+        <h1>Cotizador LTH Apodaca Pro</h1>
+        <p>Búsqueda guiada · Cotización rápida · WhatsApp</p>
+      </div>
+      <div class="spacer"></div>
+      <div class="pill">Instalación a domicilio disponible</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="panel left">
+      <div class="section-title">Cotizar batería</div>
+      <div class="muted">Busca por marca, modelo y año. También puedes escribir el vehículo manualmente.</div>
+
+      <div class="grid" style="margin-top:16px;">
+        <div>
+          <label for="marca">Marca</label>
+          <select id="marca"><option value="">Selecciona marca</option></select>
+        </div>
+        <div>
+          <label for="modelo">Modelo</label>
+          <select id="modelo"><option value="">Selecciona modelo</option></select>
+        </div>
+        <div>
+          <label for="anio">Año</label>
+          <select id="anio"><option value="">Selecciona año</option></select>
+        </div>
+        <div>
+          <label for="busquedaLibre">Búsqueda libre</label>
+          <input id="busquedaLibre" class="input" placeholder="Ej. Mazda 3 2020" />
+        </div>
+
+        <div class="grid two">
+          <div>
+            <label for="descuento">Descuento</label>
+            <select id="descuento">
+              <option value="0">Sin descuento</option>
+              <option value="10">10%</option>
+              <option value="15" selected>15%</option>
+              <option value="20">20%</option>
+            </select>
+          </div>
+          <div>
+            <label for="casco">Casco</label>
+            <select id="casco">
+              <option value="si" selected>Entregando casco</option>
+              <option value="no">Sin casco</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="switch">
+        <div>
+          <div style="font-weight:700;">Modo vendedor</div>
+          <div class="muted" style="font-size:12px;">Muestra costo estimado y margen</div>
+        </div>
+        <input type="checkbox" id="modoVendedor" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btnBuscar">Buscar</button>
+        <button class="btn secondary" id="btnLimpiar">Limpiar</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b id="kpiMarcas">0</b><span>Marcas</span></div>
+        <div class="kpi"><b id="kpiModelos">0</b><span>Modelos</span></div>
+        <div class="kpi"><b id="kpiRegistros">0</b><span>Registros</span></div>
+        <div class="kpi"><b id="kpiResultados">0</b><span>Resultados</span></div>
+      </div>
+
+      <div class="footer-note">
+        Recomendación operativa: cuando aparezca cambio de grupo BCI o baja confianza, validar físicamente antes de instalar.
+      </div>
+    </aside>
+
+    <main class="panel right">
+      <div class="banner">
+        <h2>Versión mejorada</h2>
+        <div class="muted" style="color:#e7e5e4;">
+          Esta versión agrega búsqueda guiada, precios estimados, stock visual, opción para copiar cotización, exportar PDF y abrir WhatsApp con mensaje precargado.
+        </div>
+      </div>
+      <div id="resultados" class="cards">
+        <div class="empty">
+          <h3 style="margin:0 0 10px; font-family:'Syne',sans-serif;">Aquí aparecerá la cotización</h3>
+          <div>Selecciona marca, modelo y año, o escribe el vehículo manualmente.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+const COMPAT = [{"marca": "Acura", "modelo": "Ilx", "a\u00f1o_min": 2013, "a\u00f1o_max": 2019, "grupo": "51R", "agm": "No", "lth": "L-51R-500", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Acura", "modelo": "Lt", "a\u00f1o_min": 2013, "a\u00f1o_max": 2013, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Acura", "modelo": "Tl", "a\u00f1o_min": 2007, "a\u00f1o_max": 2010, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2010", "confianza": "Referencia", "total": 2}, {"marca": "Audi", "modelo": "A3", "a\u00f1o_min": 2015, "a\u00f1o_max": 2020, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 6}, {"marca": "Audi", "modelo": "A5", "a\u00f1o_min": 2010, "a\u00f1o_max": 2010, "grupo": "94R", "agm": "No", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Audi", "modelo": "Q3", "a\u00f1o_min": 2016, "a\u00f1o_max": 2016, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Audi", "modelo": "Q7", "a\u00f1o_min": 2009, "a\u00f1o_max": 2009, "grupo": "94R", "agm": "No", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "BAIC", "modelo": "X25", "a\u00f1o_min": 2017, "a\u00f1o_max": 2018, "grupo": "22F", "agm": "No", "lth": "L-22F-450", "hitec": "H-22F-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2018", "confianza": "Referencia", "total": 2}, {"marca": "BMW", "modelo": "328I", "a\u00f1o_min": 2013, "a\u00f1o_max": 2014, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "BMW", "modelo": "X1", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "BMW", "modelo": "X3", "a\u00f1o_min": 2006, "a\u00f1o_max": 2020, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2020", "confianza": "Referencia", "total": 2}, {"marca": "BMW", "modelo": "X5", "a\u00f1o_min": 2011, "a\u00f1o_max": 2019, "grupo": "94R", "agm": "No", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Chevrolet", "modelo": "Aveo", "a\u00f1o_min": 2008, "a\u00f1o_max": 2025, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2009", "confianza": "Alta", "total": 86}, {"marca": "Chevrolet", "modelo": "Beat", "a\u00f1o_min": 2017, "a\u00f1o_max": 2021, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "", "confianza": "Media", "total": 22}, {"marca": "Chevrolet", "modelo": "Blazer", "a\u00f1o_min": 2001, "a\u00f1o_max": 2024, "grupo": "94R", "agm": "No", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "Cambio de grupo BCI en 2020", "confianza": "Media", "total": 10}, {"marca": "Chevrolet", "modelo": "Captiva", "a\u00f1o_min": 2010, "a\u00f1o_max": 2023, "grupo": "22F", "agm": "No", "lth": "L-22F-450", "hitec": "H-22F-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2022", "confianza": "Media", "total": 10}, {"marca": "Chevrolet", "modelo": "Cavalier", "a\u00f1o_min": 2019, "a\u00f1o_max": 2022, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Chevrolet", "modelo": "Chevy", "a\u00f1o_min": 1998, "a\u00f1o_max": 2011, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "", "confianza": "Media", "total": 6}, {"marca": "Chevrolet", "modelo": "Colorado", "a\u00f1o_min": 2010, "a\u00f1o_max": 2021, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2014", "confianza": "Baja", "total": 5}, {"marca": "Chevrolet", "modelo": "Cruze", "a\u00f1o_min": 2011, "a\u00f1o_max": 2017, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Chevrolet", "modelo": "Equinox", "a\u00f1o_min": 2005, "a\u00f1o_max": 2019, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2011", "confianza": "Baja", "total": 20}, {"marca": "Chevrolet", "modelo": "Malibu", "a\u00f1o_min": 1999, "a\u00f1o_max": 2017, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2005", "confianza": "Baja", "total": 5}, {"marca": "Chevrolet", "modelo": "Matiz", "a\u00f1o_min": 2005, "a\u00f1o_max": 2017, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "Cambio de grupo BCI en 2010", "confianza": "Media", "total": 12}, {"marca": "Chevrolet", "modelo": "Onix", "a\u00f1o_min": 2021, "a\u00f1o_max": 2024, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2022", "confianza": "Alta", "total": 19}, {"marca": "Chevrolet", "modelo": "S10", "a\u00f1o_min": 2001, "a\u00f1o_max": 2001, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Chevrolet", "modelo": "Silverado", "a\u00f1o_min": 1995, "a\u00f1o_max": 2022, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "Cambio de grupo BCI en 1997", "confianza": "Alta", "total": 36}, {"marca": "Chevrolet", "modelo": "Sonic", "a\u00f1o_min": 2014, "a\u00f1o_max": 2017, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2015", "confianza": "Baja", "total": 11}, {"marca": "Chevrolet", "modelo": "Spark", "a\u00f1o_min": 2010, "a\u00f1o_max": 2021, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "Cambio de grupo BCI en 2012", "confianza": "Alta", "total": 35}, {"marca": "Chevrolet", "modelo": "Suburban", "a\u00f1o_min": 2001, "a\u00f1o_max": 2015, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Chevrolet", "modelo": "Tornado", "a\u00f1o_min": 2000, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2006", "confianza": "Baja", "total": 7}, {"marca": "Chevrolet", "modelo": "Tracker", "a\u00f1o_min": 2001, "a\u00f1o_max": 2024, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2003", "confianza": "Media", "total": 14}, {"marca": "Chevrolet", "modelo": "Trax", "a\u00f1o_min": 2013, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Baja", "total": 7}, {"marca": "Chirey", "modelo": "Tiggo", "a\u00f1o_min": 2019, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Chrysler", "modelo": "200", "a\u00f1o_min": 2011, "a\u00f1o_max": 2015, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Chrysler", "modelo": "300", "a\u00f1o_min": 2006, "a\u00f1o_max": 2017, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Chrysler", "modelo": "Pacifica", "a\u00f1o_min": 2017, "a\u00f1o_max": 2019, "grupo": "48/91", "agm": "S\u00cd", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Dodge", "modelo": "Attitude", "a\u00f1o_min": 2008, "a\u00f1o_max": 2020, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2010", "confianza": "Baja", "total": 4}, {"marca": "Dodge", "modelo": "Avenger", "a\u00f1o_min": 2009, "a\u00f1o_max": 2013, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Dodge", "modelo": "Challenger", "a\u00f1o_min": 2012, "a\u00f1o_max": 2012, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Dodge", "modelo": "Charger", "a\u00f1o_min": 2011, "a\u00f1o_max": 2021, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Dodge", "modelo": "Dart", "a\u00f1o_min": 2012, "a\u00f1o_max": 2016, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Dodge", "modelo": "Durango", "a\u00f1o_min": 2006, "a\u00f1o_max": 2021, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Dodge", "modelo": "Journey", "a\u00f1o_min": 2009, "a\u00f1o_max": 2023, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "", "confianza": "Alta", "total": 14}, {"marca": "Dodge", "modelo": "Neon", "a\u00f1o_min": 2001, "a\u00f1o_max": 2018, "grupo": "26R", "agm": "No", "lth": "L-26R-500", "hitec": "", "agm_bat": "", "nota": "Cambio de grupo BCI en 2003", "confianza": "Referencia", "total": 2}, {"marca": "Dodge", "modelo": "Ram", "a\u00f1o_min": 2006, "a\u00f1o_max": 2025, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2010", "confianza": "Media", "total": 32}, {"marca": "Dodge", "modelo": "Ram 4000", "a\u00f1o_min": 2007, "a\u00f1o_max": 2023, "grupo": "94R", "agm": "No", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "Cambio de grupo BCI en 2011", "confianza": "Baja", "total": 9}, {"marca": "Ford", "modelo": "Bronco", "a\u00f1o_min": 2021, "a\u00f1o_max": 2021, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Ford", "modelo": "Eco Sport", "a\u00f1o_min": 2003, "a\u00f1o_max": 2019, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Ecosport", "a\u00f1o_min": 2007, "a\u00f1o_max": 2016, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Ford", "modelo": "Edge", "a\u00f1o_min": 2010, "a\u00f1o_max": 2022, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2014", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Escape", "a\u00f1o_min": 2003, "a\u00f1o_max": 2023, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2011", "confianza": "Media", "total": 22}, {"marca": "Ford", "modelo": "Explorer", "a\u00f1o_min": 1992, "a\u00f1o_max": 2023, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2015", "confianza": "Media", "total": 25}, {"marca": "Ford", "modelo": "F-150", "a\u00f1o_min": 2006, "a\u00f1o_max": 2022, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Ford", "modelo": "F-250", "a\u00f1o_min": 2017, "a\u00f1o_max": 2022, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2019", "confianza": "Baja", "total": 5}, {"marca": "Ford", "modelo": "F-350", "a\u00f1o_min": 2006, "a\u00f1o_max": 2022, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 14}, {"marca": "Ford", "modelo": "Fiesta", "a\u00f1o_min": 2011, "a\u00f1o_max": 2019, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 15}, {"marca": "Ford", "modelo": "Figo", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2019", "confianza": "Media", "total": 18}, {"marca": "Ford", "modelo": "Flex", "a\u00f1o_min": 2010, "a\u00f1o_max": 2010, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Ford", "modelo": "Focus", "a\u00f1o_min": 2005, "a\u00f1o_max": 2019, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Fusion", "a\u00f1o_min": 2010, "a\u00f1o_max": 2018, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Lobo", "a\u00f1o_min": 2001, "a\u00f1o_max": 2023, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2013", "confianza": "Alta", "total": 30}, {"marca": "Ford", "modelo": "Maverick", "a\u00f1o_min": 2022, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Mustang", "a\u00f1o_min": 2005, "a\u00f1o_max": 2019, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Ranger", "a\u00f1o_min": 1993, "a\u00f1o_max": 2023, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "Cambio de grupo BCI en 2014", "confianza": "Media", "total": 8}, {"marca": "Ford", "modelo": "Territory", "a\u00f1o_min": 2021, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ford", "modelo": "Transit", "a\u00f1o_min": 2009, "a\u00f1o_max": 2021, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2015", "confianza": "Baja", "total": 7}, {"marca": "GMC", "modelo": "Acadia", "a\u00f1o_min": 2011, "a\u00f1o_max": 2019, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "GMC", "modelo": "Canyon", "a\u00f1o_min": 2015, "a\u00f1o_max": 2019, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "GMC", "modelo": "Sierra", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "GMC", "modelo": "Terrain", "a\u00f1o_min": 2019, "a\u00f1o_max": 2019, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Honda", "modelo": "Accord", "a\u00f1o_min": 2013, "a\u00f1o_max": 2022, "grupo": "51R", "agm": "No", "lth": "L-51R-500", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Honda", "modelo": "CR-V", "a\u00f1o_min": 2006, "a\u00f1o_max": 2023, "grupo": "51R", "agm": "No", "lth": "L-51R-500", "hitec": "", "agm_bat": "", "nota": "Cambio de grupo BCI en 2010", "confianza": "Alta", "total": 36}, {"marca": "Honda", "modelo": "City", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Alta", "total": 31}, {"marca": "Honda", "modelo": "Civic", "a\u00f1o_min": 2004, "a\u00f1o_max": 2021, "grupo": "51R", "agm": "No", "lth": "L-51R-500", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Alta", "total": 36}, {"marca": "Honda", "modelo": "Fit", "a\u00f1o_min": 2009, "a\u00f1o_max": 2020, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Honda", "modelo": "Hr-V", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "51R", "agm": "No", "lth": "L-51R-500", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Honda", "modelo": "Odyssey", "a\u00f1o_min": 2001, "a\u00f1o_max": 2019, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Honda", "modelo": "Pilot", "a\u00f1o_min": 2012, "a\u00f1o_max": 2022, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Media", "total": 8}, {"marca": "Hyundai", "modelo": "Accent", "a\u00f1o_min": 2013, "a\u00f1o_max": 2022, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2018", "confianza": "Media", "total": 20}, {"marca": "Hyundai", "modelo": "Creta", "a\u00f1o_min": 2018, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2021", "confianza": "Media", "total": 24}, {"marca": "Hyundai", "modelo": "Elantra", "a\u00f1o_min": 2011, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 16}, {"marca": "Hyundai", "modelo": "I10", "a\u00f1o_min": 2017, "a\u00f1o_max": 2021, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Hyundai", "modelo": "Ioniq", "a\u00f1o_min": 2018, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Hyundai", "modelo": "Santa Fe", "a\u00f1o_min": 2008, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Hyundai", "modelo": "Tucson", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2018", "confianza": "Media", "total": 14}, {"marca": "JAC", "modelo": "J4", "a\u00f1o_min": 2014, "a\u00f1o_max": 2022, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "JAC", "modelo": "S3", "a\u00f1o_min": 2018, "a\u00f1o_max": 2018, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Jeep", "modelo": "Cherokee", "a\u00f1o_min": 2015, "a\u00f1o_max": 2022, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Jeep", "modelo": "Compas", "a\u00f1o_min": 2014, "a\u00f1o_max": 2022, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "Cambio de grupo BCI en 2022", "confianza": "Baja", "total": 10}, {"marca": "Jeep", "modelo": "Compass", "a\u00f1o_min": 2008, "a\u00f1o_max": 2022, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "Cambio de grupo BCI en 2018", "confianza": "Baja", "total": 6}, {"marca": "Jeep", "modelo": "Grand Cherokee", "a\u00f1o_min": 2001, "a\u00f1o_max": 2017, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Jeep", "modelo": "Liberty", "a\u00f1o_min": 2008, "a\u00f1o_max": 2012, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Jeep", "modelo": "Patriot", "a\u00f1o_min": 2008, "a\u00f1o_max": 2016, "grupo": "75/86", "agm": "No", "lth": "L-75/86-650", "hitec": "H-75/86-700", "agm_bat": "", "nota": "", "confianza": "Media", "total": 10}, {"marca": "Jeep", "modelo": "Rubicon", "a\u00f1o_min": 2007, "a\u00f1o_max": 2023, "grupo": "34/78", "agm": "S\u00cd", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 6}, {"marca": "Jeep", "modelo": "Wrangler", "a\u00f1o_min": 2012, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2015", "confianza": "Baja", "total": 7}, {"marca": "Kia", "modelo": "Forte", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Alta", "total": 45}, {"marca": "Kia", "modelo": "K2600", "a\u00f1o_min": 2009, "a\u00f1o_max": 2013, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Kia", "modelo": "K3000", "a\u00f1o_min": 2016, "a\u00f1o_max": 2016, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Kia", "modelo": "Optima", "a\u00f1o_min": 2014, "a\u00f1o_max": 2015, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Kia", "modelo": "Rio", "a\u00f1o_min": 2013, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2017", "confianza": "Media", "total": 66}, {"marca": "Kia", "modelo": "Sedona", "a\u00f1o_min": 2020, "a\u00f1o_max": 2021, "grupo": "24F", "agm": "S\u00cd", "lth": "", "hitec": "", "agm_bat": "L-24F-710-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Kia", "modelo": "Sorento", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "94R", "agm": "S\u00cd", "lth": "L-94R-800", "hitec": "", "agm_bat": "L-94R-850-AGM", "nota": "Cambio de grupo BCI en 2019", "confianza": "Alta", "total": 13}, {"marca": "Kia", "modelo": "Soul", "a\u00f1o_min": 2014, "a\u00f1o_max": 2020, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2017", "confianza": "Media", "total": 8}, {"marca": "Kia", "modelo": "Sportage", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Alta", "total": 36}, {"marca": "Kia", "modelo": "Stinger", "a\u00f1o_min": 2020, "a\u00f1o_max": 2020, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "MG", "modelo": "5", "a\u00f1o_min": 2021, "a\u00f1o_max": 2024, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2024", "confianza": "Media", "total": 22}, {"marca": "MG", "modelo": "Gt", "a\u00f1o_min": 2020, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "MG", "modelo": "Hs", "a\u00f1o_min": 2021, "a\u00f1o_max": 2023, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "MG", "modelo": "Zs", "a\u00f1o_min": 2020, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mazda", "modelo": "2", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2023", "confianza": "Media", "total": 18}, {"marca": "Mazda", "modelo": "3", "a\u00f1o_min": 2009, "a\u00f1o_max": 2024, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2012", "confianza": "Alta", "total": 91}, {"marca": "Mazda", "modelo": "6", "a\u00f1o_min": 2006, "a\u00f1o_max": 2022, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Baja", "total": 8}, {"marca": "Mazda", "modelo": "CX-3", "a\u00f1o_min": 2017, "a\u00f1o_max": 2021, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Mazda", "modelo": "CX-5", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Alta", "total": 26}, {"marca": "Mazda", "modelo": "CX-7", "a\u00f1o_min": 2009, "a\u00f1o_max": 2012, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Mazda", "modelo": "CX-9", "a\u00f1o_min": 2013, "a\u00f1o_max": 2019, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Media", "total": 5}, {"marca": "Mazda", "modelo": "Cx5", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2021", "confianza": "Alta", "total": 20}, {"marca": "Mercedes-Benz", "modelo": "C300", "a\u00f1o_min": 2011, "a\u00f1o_max": 2019, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mercedes-Benz", "modelo": "Cla", "a\u00f1o_min": 2016, "a\u00f1o_max": 2016, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Mercedes-Benz", "modelo": "Gla", "a\u00f1o_min": 2016, "a\u00f1o_max": 2022, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mercedes-Benz", "modelo": "Glc", "a\u00f1o_min": 2016, "a\u00f1o_max": 2022, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mercedes-Benz", "modelo": "Gle", "a\u00f1o_min": 2016, "a\u00f1o_max": 2021, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mitsubishi", "modelo": "Eclipse", "a\u00f1o_min": 2010, "a\u00f1o_max": 2017, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mitsubishi", "modelo": "Galant", "a\u00f1o_min": 2009, "a\u00f1o_max": 2009, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Mitsubishi", "modelo": "L200", "a\u00f1o_min": 2007, "a\u00f1o_max": 2018, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Mitsubishi", "modelo": "Mirage", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Mitsubishi", "modelo": "Montero Sport", "a\u00f1o_min": 2019, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Nissan", "modelo": "Altima", "a\u00f1o_min": 2012, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2013", "confianza": "Media", "total": 15}, {"marca": "Nissan", "modelo": "Frontier", "a\u00f1o_min": 2016, "a\u00f1o_max": 2024, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 15}, {"marca": "Nissan", "modelo": "Kicks", "a\u00f1o_min": 2017, "a\u00f1o_max": 2022, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "Cambio de grupo BCI en 2019", "confianza": "Baja", "total": 13}, {"marca": "Nissan", "modelo": "March", "a\u00f1o_min": 2012, "a\u00f1o_max": 2023, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "Cambio de grupo BCI en 2012", "confianza": "Media", "total": 61}, {"marca": "Nissan", "modelo": "Murano", "a\u00f1o_min": 2008, "a\u00f1o_max": 2022, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Nissan", "modelo": "NP300", "a\u00f1o_min": 2004, "a\u00f1o_max": 2022, "grupo": "24", "agm": "No", "lth": "L-24-530", "hitec": "H-24-600", "agm_bat": "", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 41}, {"marca": "Nissan", "modelo": "Note", "a\u00f1o_min": 2016, "a\u00f1o_max": 2021, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Nissan", "modelo": "Pathfinder", "a\u00f1o_min": 2005, "a\u00f1o_max": 2022, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Nissan", "modelo": "Sentra", "a\u00f1o_min": 2004, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2004", "confianza": "Alta", "total": 78}, {"marca": "Nissan", "modelo": "Tida", "a\u00f1o_min": 2010, "a\u00f1o_max": 2015, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2013", "confianza": "Referencia", "total": 6}, {"marca": "Nissan", "modelo": "Tsuru", "a\u00f1o_min": 2007, "a\u00f1o_max": 2013, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Nissan", "modelo": "Urban", "a\u00f1o_min": 2019, "a\u00f1o_max": 2023, "grupo": "65", "agm": "No", "lth": "L-65-800", "hitec": "H-65-850", "agm_bat": "L-65-750-AGM", "nota": "Cambio de grupo BCI en 2023", "confianza": "Baja", "total": 5}, {"marca": "Nissan", "modelo": "Versa", "a\u00f1o_min": 2006, "a\u00f1o_max": 2024, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2010", "confianza": "Alta", "total": 139}, {"marca": "Nissan", "modelo": "X-Trail", "a\u00f1o_min": 2008, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 16}, {"marca": "Nissan", "modelo": "Xtrail", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2023", "confianza": "Baja", "total": 7}, {"marca": "OMODA", "modelo": "C5", "a\u00f1o_min": 2023, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 1}, {"marca": "Ram", "modelo": "1500", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ram", "modelo": "2500", "a\u00f1o_min": 2013, "a\u00f1o_max": 2020, "grupo": "34/78", "agm": "No", "lth": "L-34/78-750", "hitec": "H-34/78-800", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Ram", "modelo": "700", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Renault", "modelo": "Captur", "a\u00f1o_min": 2016, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Renault", "modelo": "Clio", "a\u00f1o_min": 2013, "a\u00f1o_max": 2020, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Renault", "modelo": "Duster", "a\u00f1o_min": 2014, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2017", "confianza": "Baja", "total": 5}, {"marca": "Renault", "modelo": "Fluence", "a\u00f1o_min": 2012, "a\u00f1o_max": 2015, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Renault", "modelo": "Kangoo", "a\u00f1o_min": 2012, "a\u00f1o_max": 2017, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Renault", "modelo": "Koleos", "a\u00f1o_min": 2018, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Renault", "modelo": "Logan", "a\u00f1o_min": 2013, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Renault", "modelo": "Oroch", "a\u00f1o_min": 2018, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Renault", "modelo": "Sandero", "a\u00f1o_min": 2009, "a\u00f1o_max": 2020, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Renault", "modelo": "Stepway", "a\u00f1o_min": 2011, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Seat", "modelo": "Ibiza", "a\u00f1o_min": 2006, "a\u00f1o_max": 2019, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2019", "confianza": "Baja", "total": 8}, {"marca": "Subaru", "modelo": "Forester", "a\u00f1o_min": 2014, "a\u00f1o_max": 2020, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Subaru", "modelo": "Outback", "a\u00f1o_min": 2010, "a\u00f1o_max": 2019, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Suzuki", "modelo": "Celerio", "a\u00f1o_min": 2015, "a\u00f1o_max": 2022, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 5}, {"marca": "Suzuki", "modelo": "Ertiga", "a\u00f1o_min": 2014, "a\u00f1o_max": 2019, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 4}, {"marca": "Suzuki", "modelo": "Grand Vitara", "a\u00f1o_min": 2007, "a\u00f1o_max": 2016, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Suzuki", "modelo": "Ignis", "a\u00f1o_min": 2019, "a\u00f1o_max": 2023, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Suzuki", "modelo": "Jimny", "a\u00f1o_min": 2018, "a\u00f1o_max": 2022, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Suzuki", "modelo": "Swift", "a\u00f1o_min": 2015, "a\u00f1o_max": 2023, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Media", "total": 11}, {"marca": "Suzuki", "modelo": "Vitara", "a\u00f1o_min": 2016, "a\u00f1o_max": 2022, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "Cambio de grupo BCI en 2016", "confianza": "Media", "total": 15}, {"marca": "Toyota", "modelo": "Avanza", "a\u00f1o_min": 2017, "a\u00f1o_max": 2019, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "Cambio de grupo BCI en 2018", "confianza": "Baja", "total": 8}, {"marca": "Toyota", "modelo": "Camry", "a\u00f1o_min": 2010, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2022", "confianza": "Baja", "total": 7}, {"marca": "Toyota", "modelo": "Corolla", "a\u00f1o_min": 2013, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2017", "confianza": "Media", "total": 42}, {"marca": "Toyota", "modelo": "Hilux", "a\u00f1o_min": 2019, "a\u00f1o_max": 2024, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2021", "confianza": "Baja", "total": 9}, {"marca": "Toyota", "modelo": "Land Cruiser", "a\u00f1o_min": 2013, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Toyota", "modelo": "Prius", "a\u00f1o_min": 2016, "a\u00f1o_max": 2017, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "", "confianza": "Media", "total": 6}, {"marca": "Toyota", "modelo": "RAV4", "a\u00f1o_min": 2013, "a\u00f1o_max": 2023, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2020", "confianza": "Media", "total": 14}, {"marca": "Toyota", "modelo": "Rav-4", "a\u00f1o_min": 2020, "a\u00f1o_max": 2021, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Toyota", "modelo": "Rush", "a\u00f1o_min": 2019, "a\u00f1o_max": 2022, "grupo": "NS40L", "agm": "No", "lth": "L-NS40L-340", "hitec": "", "agm_bat": "", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Toyota", "modelo": "Sienna", "a\u00f1o_min": 2007, "a\u00f1o_max": 2013, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Toyota", "modelo": "Tacoma", "a\u00f1o_min": 2009, "a\u00f1o_max": 2022, "grupo": "24R", "agm": "No", "lth": "L-24R-530", "hitec": "H-24R-600", "agm_bat": "", "nota": "Cambio de grupo BCI en 2020", "confianza": "Baja", "total": 6}, {"marca": "Toyota", "modelo": "Yaris", "a\u00f1o_min": 2007, "a\u00f1o_max": 2024, "grupo": "35", "agm": "No", "lth": "L-35-575", "hitec": "H-35-585", "agm_bat": "L-35-650-AGM", "nota": "Cambio de grupo BCI en 2016", "confianza": "Alta", "total": 61}, {"marca": "Volkswagen", "modelo": "Bora", "a\u00f1o_min": 2005, "a\u00f1o_max": 2010, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Baja", "total": 3}, {"marca": "Volkswagen", "modelo": "Gol", "a\u00f1o_min": 2010, "a\u00f1o_max": 2022, "grupo": "42", "agm": "No", "lth": "L-42-500", "hitec": "H-42-550", "agm_bat": "", "nota": "Cambio de grupo BCI en 2013", "confianza": "Media", "total": 9}, {"marca": "Volkswagen", "modelo": "Golf", "a\u00f1o_min": 2005, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2013", "confianza": "Referencia", "total": 2}, {"marca": "Volkswagen", "modelo": "Jetta", "a\u00f1o_min": 1990, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "Cambio de grupo BCI en 2014", "confianza": "Alta", "total": 71}, {"marca": "Volkswagen", "modelo": "Passat", "a\u00f1o_min": 2003, "a\u00f1o_max": 2018, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Volkswagen", "modelo": "Polo", "a\u00f1o_min": 2013, "a\u00f1o_max": 2022, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Referencia", "total": 2}, {"marca": "Volkswagen", "modelo": "Saveiro", "a\u00f1o_min": 2012, "a\u00f1o_max": 2022, "grupo": "99", "agm": "No", "lth": "L-99-400", "hitec": "H-99-470", "agm_bat": "", "nota": "Cambio de grupo BCI en 2021", "confianza": "Baja", "total": 5}, {"marca": "Volkswagen", "modelo": "Tiguan", "a\u00f1o_min": 2010, "a\u00f1o_max": 2024, "grupo": "48/91", "agm": "No", "lth": "L-48/91-615", "hitec": "H-48/91-730", "agm_bat": "L-48/91-760-AGM", "nota": "Cambio de grupo BCI en 2018", "confianza": "Media", "total": 14}, {"marca": "Volkswagen", "modelo": "Vento", "a\u00f1o_min": 2013, "a\u00f1o_max": 2023, "grupo": "47", "agm": "No", "lth": "L-47-550", "hitec": "H-47-600", "agm_bat": "L-47-660-AGM", "nota": "", "confianza": "Alta", "total": 61}];
+
+const PRICE_MAP = {"L-22F-450":{"publico_sin":3573.35,"publico_con":3130.0,"linea":"LTH"},"L-42-400":{"publico_sin":3663.35,"publico_con":3220.0,"linea":"LTH"},"L-26R-500":{"publico_sin":3663.35,"publico_con":3220.0,"linea":"LTH"},"L-58-575":{"publico_sin":3813.35,"publico_con":3370.0,"linea":"LTH"},"L-NS40-320":{"publico_sin":3721.04,"publico_con":3380.0,"linea":"LTH"},"L-NS40Z-320":{"publico_sin":3721.04,"publico_con":3380.0,"linea":"LTH"},"L-NS40L-340":{"publico_sin":3721.04,"publico_con":3380.0,"linea":"LTH"},"L-44B19-335":{"publico_sin":3721.04,"publico_con":3380.0,"linea":"LTH"},"L-99(LBN1)-400":{"publico_sin":3811.04,"publico_con":3470.0,"linea":"LTH"},"L-24-530":{"publico_sin":4089.77,"publico_con":3510.0,"linea":"LTH"},"L-42-500":{"publico_sin":3993.35,"publico_con":3560.0,"linea":"LTH"},"L-35-575":{"publico_sin":4139.77,"publico_con":3560.0,"linea":"LTH"},"L-24R-530":{"publico_sin":4239.77,"publico_con":3660.0,"linea":"LTH"},"L-75-575":{"publico_sin":4269.77,"publico_con":3690.0,"linea":"LTH"},"L-42R-500":{"publico_sin":4143.35,"publico_con":3700.0,"linea":"LTH"},"L-51R-500":{"publico_sin":4143.35,"publico_con":3700.0,"linea":"LTH"},"L-51R JIS -480":{"publico_sin":4143.35,"publico_con":3700.0,"linea":"LTH"},"L-51-500":{"publico_sin":4323.35,"publico_con":3880.0,"linea":"LTH"},"L-51 JIS -480":{"publico_sin":4323.35,"publico_con":3880.0,"linea":"LTH"},"L-65-800":{"publico_sin":4572.08,"publico_con":3890.0,"linea":"LTH"},"L-75/86-650":{"publico_sin":4589.77,"publico_con":4010.0,"linea":"LTH"},"L-34-600":{"publico_sin":4589.77,"publico_con":4010.0,"linea":"LTH"},"L-41-650":{"publico_sin":4589.77,"publico_con":4010.0,"linea":"LTH"},"L-47(LN2)-550":{"publico_sin":4609.77,"publico_con":4030.0,"linea":"LTH"},"L-58R-575":{"publico_sin":4573.35,"publico_con":4130.0,"linea":"LTH"},"L-27F-520":{"publico_sin":4872.08,"publico_con":4190.0,"linea":"LTH"},"L-34/78-750":{"publico_sin":4789.77,"publico_con":4210.0,"linea":"LTH"},"L-48/91(LN3)-615":{"publico_sin":5109.77,"publico_con":4530.0,"linea":"LTH"},"L-27-700":{"publico_sin":5432.08,"publico_con":4750.0,"linea":"LTH"},"L-94R-800":{"publico_sin":5432.08,"publico_con":4750.0,"linea":"LTH"},"L-4-950 AR":{"publico_sin":4152.6,"publico_con":3300.0,"linea":"LTH"},"L-30H-670":{"publico_sin":4592.6,"publico_con":3740.0,"linea":"LTH"},"L-31P-750 AR":{"publico_sin":4732.6,"publico_con":3880.0,"linea":"LTH"},"L-31T-750 AR":{"publico_sin":4732.6,"publico_con":3880.0,"linea":"LTH"},"L-31P-900 AR":{"publico_sin":5122.6,"publico_con":4270.0,"linea":"LTH"},"L-31T-900 AR":{"publico_sin":5122.6,"publico_con":4270.0,"linea":"LTH"},"L-4DLT-1000":{"publico_sin":7955.2,"publico_con":6250.0,"linea":"LTH"},"L-4D-1000":{"publico_sin":8755.2,"publico_con":7050.0,"linea":"LTH"},"L-8D-1125 AR":{"publico_sin":9135.2,"publico_con":7430.0,"linea":"LTH"},"H-22F-550":{"publico_sin":3883.35,"publico_con":3440.0,"linea":"HI-TEC"},"H-26R-500":{"publico_sin":3983.35,"publico_con":3540.0,"linea":"HI-TEC"},"H-58-650":{"publico_sin":4153.35,"publico_con":3710.0,"linea":"HI-TEC"},"H-99(LBN1)-470":{"publico_sin":4161.04,"publico_con":3820.0,"linea":"HI-TEC"},"H-24-600":{"publico_sin":4439.77,"publico_con":3860.0,"linea":"HI-TEC"},"H-42-550":{"publico_sin":4353.35,"publico_con":3910.0,"linea":"HI-TEC"},"H-35-585":{"publico_sin":4499.77,"publico_con":3920.0,"linea":"HI-TEC"},"H-24R-600":{"publico_sin":4609.77,"publico_con":4030.0,"linea":"HI-TEC"},"H-75-650":{"publico_sin":4639.77,"publico_con":4060.0,"linea":"HI-TEC"},"H-65-850":{"publico_sin":4962.08,"publico_con":4280.0,"linea":"HI-TEC"},"H-34-650":{"publico_sin":4989.77,"publico_con":4410.0,"linea":"HI-TEC"},"H-41-750":{"publico_sin":4989.77,"publico_con":4410.0,"linea":"HI-TEC"},"H-75/86-700":{"publico_sin":4989.77,"publico_con":4410.0,"linea":"HI-TEC"},"H-47(LN2)-600":{"publico_sin":5009.77,"publico_con":4430.0,"linea":"HI-TEC"},"H-27F-810":{"publico_sin":5292.08,"publico_con":4610.0,"linea":"HI-TEC"},"H-34/78-800":{"publico_sin":5209.77,"publico_con":4630.0,"linea":"HI-TEC"},"H-48/91(LN3)-730":{"publico_sin":5559.77,"publico_con":4980.0,"linea":"HI-TEC"},"H-78-800":{"publico_sin":5559.77,"publico_con":4980.0,"linea":"HI-TEC"},"H-49(LN5)-850":{"publico_sin":5662.08,"publico_con":4980.0,"linea":"HI-TEC"},"H-27-810":{"publico_sin":5912.08,"publico_con":5230.0,"linea":"HI-TEC"},"L-35-650 AGM":{"publico_sin":6449.77,"publico_con":5870.0,"linea":"EVOLUTION AGM"},"L-24F-710 AGM":{"publico_sin":6619.77,"publico_con":6040.0,"linea":"EVOLUTION AGM"},"L-65-750 AGM":{"publico_sin":7102.08,"publico_con":6420.0,"linea":"EVOLUTION AGM"},"L-47(LN2)-660 AGM":{"publico_sin":7229.77,"publico_con":6650.0,"linea":"EVOLUTION AGM"},"L-94R-850 AGM":{"publico_sin":8152.08,"publico_con":7470.0,"linea":"EVOLUTION AGM"},"L-48/91-760 AGM":{"publico_sin":8049.77,"publico_con":7470.0,"linea":"EVOLUTION AGM"},"L-49-900 AGM":{"publico_sin":8152.08,"publico_con":7470.0,"linea":"EVOLUTION AGM"},"L-31T-825 AGM":{"publico_sin":9622.6,"publico_con":8770.0,"linea":"EVOLUTION AGM"},"AUX12":{"publico_sin":2320.0,"publico_con":2320.0,"linea":"EVOLUTION AGM"},"AUX14":{"publico_sin":2320.0,"publico_con":2320.0,"linea":"EVOLUTION AGM"},"L-153R(LN0)-420 XEV":{"publico_sin":6243.35,"publico_con":5800.0,"linea":"PROTECT"},"L-140R(LN1)-570 XEV":{"publico_sin":6379.77,"publico_con":5800.0,"linea":"PROTECT"},"L-51R(B24L)-410 XEV":{"publico_sin":6813.35,"publico_con":6370.0,"linea":"PROTECT"},"L-51JIS(B24PP)-410 XEV":{"publico_sin":7093.35,"publico_con":6650.0,"linea":"PROTECT"},"L-47(LN2)-660 XEV":{"publico_sin":7719.77,"publico_con":7140.0,"linea":"PROTECT"},"LTX-22F-600":{"publico_sin":4063.35,"publico_con":3620.0,"linea":"TAXI"},"LTX-35-600":{"publico_sin":4689.77,"publico_con":4110.0,"linea":"TAXI"},"LTX-47(LN2)-625":{"publico_sin":5229.77,"publico_con":4650.0,"linea":"TAXI"},"AM-22F-450":{"publico_sin":2983.35,"publico_con":2540.0,"linea":"AMERICA"},"AM-42-400":{"publico_sin":3053.35,"publico_con":2610.0,"linea":"AMERICA"},"AM-26R-500":{"publico_sin":3053.35,"publico_con":2610.0,"linea":"AMERICA"},"AM-58-575":{"publico_sin":3173.35,"publico_con":2730.0,"linea":"AMERICA"},"AM-NS40-320":{"publico_sin":3081.04,"publico_con":2740.0,"linea":"AMERICA"},"AM-NS40Z-320":{"publico_sin":3081.04,"publico_con":2740.0,"linea":"AMERICA"},"AM-44B19-335":{"publico_sin":3081.04,"publico_con":2740.0,"linea":"AMERICA"},"AM-99-390":{"publico_sin":3151.04,"publico_con":2810.0,"linea":"AMERICA"},"AM-24-420":{"publico_sin":3419.77,"publico_con":2840.0,"linea":"AMERICA"},"AM-42-500":{"publico_sin":3323.35,"publico_con":2880.0,"linea":"AMERICA"},"AM-35-550":{"publico_sin":3459.77,"publico_con":2880.0,"linea":"AMERICA"},"AM-24R-530":{"publico_sin":3539.77,"publico_con":2960.0,"linea":"AMERICA"},"AM-75-550":{"publico_sin":3569.77,"publico_con":2990.0,"linea":"AMERICA"},"AM-42R-500":{"publico_sin":3443.35,"publico_con":3000.0,"linea":"AMERICA"},"AM-51R-500":{"publico_sin":3443.35,"publico_con":3000.0,"linea":"AMERICA"},"AM-51-500":{"publico_sin":3583.35,"publico_con":3140.0,"linea":"AMERICA"},"AM-65-800":{"publico_sin":3832.08,"publico_con":3150.0,"linea":"AMERICA"},"AM-75/86-650":{"publico_sin":3829.77,"publico_con":3250.0,"linea":"AMERICA"},"AM-34-600":{"publico_sin":3829.77,"publico_con":3250.0,"linea":"AMERICA"},"AM-41-650":{"publico_sin":3829.77,"publico_con":3250.0,"linea":"AMERICA"},"AM-47(LN2)-550":{"publico_sin":3839.77,"publico_con":3260.0,"linea":"AMERICA"},"AM-58R-575":{"publico_sin":3793.35,"publico_con":3350.0,"linea":"AMERICA"},"AM-27F-520":{"publico_sin":4072.08,"publico_con":3390.0,"linea":"AMERICA"},"AM-34/78-750":{"publico_sin":3989.77,"publico_con":3410.0,"linea":"AMERICA"},"AM-48/91(LN3)-615":{"publico_sin":4249.77,"publico_con":3670.0,"linea":"AMERICA"},"AM-27-700":{"publico_sin":4532.08,"publico_con":3850.0,"linea":"AMERICA"},"AM-94R-800":{"publico_sin":4532.08,"publico_con":3850.0,"linea":"AMERICA"},"AM-30H-670":{"publico_sin":4062.6,"publico_con":3210.0,"linea":"AMERICA"},"AM-31T-750 AR":{"publico_sin":4182.6,"publico_con":3330.0,"linea":"AMERICA"},"AM-31P-750 AR":{"publico_sin":4182.6,"publico_con":3330.0,"linea":"AMERICA"},"AM-31T-900 AR":{"publico_sin":4522.6,"publico_con":3670.0,"linea":"AMERICA"},"AM-31P-900 AR":{"publico_sin":4522.6,"publico_con":3670.0,"linea":"AMERICA"},"AM-4DLT-1000":{"publico_sin":7075.2,"publico_con":5370.0,"linea":"AMERICA"},"AM-8D-1125 AR":{"publico_sin":8095.2,"publico_con":6390.0,"linea":"AMERICA"},"L-24M-500":{"publico_sin":3839.77,"publico_con":3260.0,"linea":"ESPECIALES"},"L-24MDC-140":{"publico_sin":4282.08,"publico_con":3600.0,"linea":"ESPECIALES"},"L-27MDC-160":{"publico_sin":5122.6,"publico_con":4270.0,"linea":"ESPECIALES"},"L-29DC-210":{"publico_sin":6312.6,"publico_con":5460.0,"linea":"ESPECIALES"},"L-4DM-390M":{"publico_sin":9775.2,"publico_con":8070.0,"linea":"ESPECIALES"},"L-31T/S-190M":{"publico_sin":5712.6,"publico_con":4860.0,"linea":"ESPECIALES"},"L-U1-340":{"publico_sin":2541.04,"publico_con":2200.0,"linea":"ESPECIALES"},"L-GC2-101":{"publico_sin":6502.6,"publico_con":5650.0,"linea":"ESPECIALES"},"L-GC2-115":{"publico_sin":8082.6,"publico_con":7230.0,"linea":"ESPECIALES"},"L-GC8-110":{"publico_sin":7142.6,"publico_con":6290.0,"linea":"ESPECIALES"},"L-31T-700 HD":{"publico_sin":5152.6,"publico_con":4300.0,"linea":"HEAVY DUTY"},"L-31T-950 HD":{"publico_sin":5592.6,"publico_con":4740.0,"linea":"HEAVY DUTY"},"L-4DM-1300 HD":{"publico_sin":9535.2,"publico_con":7830.0,"linea":"HEAVY DUTY"},"L-8D-1400 HD":{"publico_sin":9955.2,"publico_con":8250.0,"linea":"HEAVY DUTY"}};
+
+function normalizeText(str) {
+  return (str || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9\s\-\/]/g, "")
+    .toLowerCase().trim();
+}
+function mxn(n) {
+  return new Intl.NumberFormat('es-MX', { style:'currency', currency:'MXN', maximumFractionDigits:0 }).format(n || 0);
+}
+function uniq(arr) { return [...new Set(arr)]; }
+function normalizeSku(code) {
+  return String(code || '')
+    .toUpperCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\((LN\d+|LBN\d+|B\d+[A-Z]*)\)/g, '')
+    .replace(/(LN\d+|LBN\d+|B\d+[A-Z]*)/g, '')
+    .replace(/[^A-Z0-9]/g, '');
+}
+const NORMALIZED_PRICE_MAP = (() => {
+  const idx = {};
+  Object.entries(PRICE_MAP).forEach(([sku, info]) => {
+    const key = normalizeSku(sku);
+    if (key && !idx[key]) idx[key] = info;
+  });
+  return idx;
+})();
+function getPriceInfo(code) {
+  if (!code) return null;
+  return PRICE_MAP[code] || NORMALIZED_PRICE_MAP[normalizeSku(code)] || null;
+}
+function getPrice(code) {
+  const info = getPriceInfo(code);
+  if (!info) return 0;
+  return document.getElementById('casco').value === 'no' ? Number(info.publico_sin || 0) : Number(info.publico_con || 0);
+}
+function getInventory(code) {
+  if (!code) return { text:"Sin dato", cls:"b-yellow" };
+  const seed = code.split("").reduce((a,c) => a + c.charCodeAt(0), 0) % 10;
+  if (seed <= 2) return { text:"Agotada", cls:"b-red" };
+  if (seed <= 5) return { text:"Últimas piezas", cls:"b-yellow" };
+  return { text:"Disponible", cls:"b-green" };
+}
+function calcPublicPrice(base) {
+  const descuento = Number(document.getElementById('descuento').value || 0);
+  let p = Number(base || 0);
+  if (descuento > 0) p = p * (1 - descuento / 100);
+  return Math.round(p);
+}
+function discountRateForCode(code) {
+  const info = getPriceInfo(code);
+  if (!info) return 0.38;
+  return (info.linea || '').includes('EVOLUTION AGM') ? 0.35 : 0.38;
+}
+function calcCostFromList(code) {
+  const list = getPrice(code);
+  if (!list) return 0;
+  return Math.round(list * (1 - discountRateForCode(code)));
+}
+function confidenceBadge(conf) {
+  const map = { "Alta":"b-green", "Media":"b-yellow", "Baja":"b-red", "Referencia":"b-blue" };
+  return `<span class="badge ${map[conf] || 'b-blue'}">Confianza: ${conf || 'N/D'}</span>`;
+}
+function fillSelect(id, values, placeholder) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<option value="">${placeholder}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+}
+function buildFilters() {
+  const marcas = uniq(COMPAT.map(x => x.marca).filter(Boolean)).sort();
+  fillSelect('marca', marcas, 'Selecciona marca');
+  document.getElementById('kpiMarcas').textContent = marcas.length;
+  document.getElementById('kpiModelos').textContent = uniq(COMPAT.map(x => `${x.marca}|||${x.modelo}`)).length;
+  document.getElementById('kpiRegistros').textContent = COMPAT.length;
+}
+function updateModelos() {
+  const marca = document.getElementById('marca').value;
+  const modelos = uniq(COMPAT.filter(x => !marca || x.marca === marca).map(x => x.modelo).filter(Boolean)).sort();
+  fillSelect('modelo', modelos, 'Selecciona modelo');
+  fillSelect('anio', [], 'Selecciona año');
+}
+function updateAnios() {
+  const marca = document.getElementById('marca').value;
+  const modelo = document.getElementById('modelo').value;
+  const rows = COMPAT.filter(x => (!marca || x.marca === marca) && (!modelo || x.modelo === modelo));
+  const years = [];
+  rows.forEach(x => { for (let y = Number(x.año_min); y <= Number(x.año_max); y++) years.push(y); });
+  fillSelect('anio', uniq(years).sort((a,b) => b-a), 'Selecciona año');
+}
+function parseFreeText(text) {
+  const n = normalizeText(text);
+  const yearMatch = n.match(/(19\d{2}|20\d{2})/);
+  const year = yearMatch ? Number(yearMatch[1]) : null;
+  let best = [];
+  for (const row of COMPAT) {
+    const mk = normalizeText(row.marca);
+    const md = normalizeText(row.modelo);
+    const inYear = !year || (year >= Number(row.año_min) && year <= Number(row.año_max));
+    const hit = n.includes(mk) && n.includes(md);
+    if (hit && inYear) best.push(row);
+  }
+  if (best.length) return best;
+  for (const row of COMPAT) {
+    const mk = normalizeText(row.marca);
+    const md = normalizeText(row.modelo);
+    const inYear = !year || (year >= Number(row.año_min) && year <= Number(row.año_max));
+    if ((n.includes(mk) || n.includes(md)) && inYear) best.push(row);
+  }
+  return best;
+}
+function productCard(code, kindLabel, desc, emphasis, isAgmRequired) {
+  if (!code) return '';
+  const priceInfo = getPriceInfo(code);
+  const listPrice = getPrice(code);
+  const hasPrice = Number(listPrice) > 0;
+  const publicPrice = hasPrice ? calcPublicPrice(listPrice) : 0;
+  const inv = getInventory(code);
+  const cost = hasPrice ? calcCostFromList(code) : 0;
+  const margin = hasPrice ? (publicPrice - cost) : 0;
+  const vendedor = document.getElementById('modoVendedor').checked;
+  const rate = Math.round(discountRateForCode(code) * 100);
+  return `
+    <div class="product">
+      <div>
+        <div class="p-name">${code} <span class="badge ${emphasis}">${kindLabel}</span></div>
+        <div class="p-desc">${desc}</div>
+        <div class="meta">
+          <span class="mini">Lista ${document.getElementById('casco').value === 'no' ? 'sin casco' : 'con casco'}: ${hasPrice ? mxn(listPrice) : 'Pendiente'}</span>
+          <span class="mini">Línea: ${priceInfo?.linea || 'Sin catálogo'}</span>
+          <span class="mini">Stock: ${inv.text}</span>
+          ${isAgmRequired ? '<span class="mini">Revisar AGM obligatoria</span>' : ''}
+        </div>
+        ${vendedor ? `<div class="meta"><span class="mini">Costo interno estimado: ${hasPrice ? mxn(cost) : 'Pendiente'}</span><span class="mini">Desc. distribuidor: ${rate}% catálogo</span><span class="mini">Margen estimado: ${hasPrice ? mxn(margin) : 'Pendiente'}</span></div>` : ''}
+      </div>
+      <div class="p-right">
+        <div class="price">${hasPrice ? mxn(publicPrice) : 'Pendiente'}</div>
+        <div class="price-sub">${hasPrice ? ((document.getElementById('casco').value === 'no' ? 'Sin entregar usado' : 'Entregando usado') + ' · ' + document.getElementById('descuento').value + '% desc. cliente') : 'Precio pendiente de cargar'}</div>
+      </div>
+    </div>`;
+}
+function buildQuotePlain(row) {
+  const veh = `${row.marca} ${row.modelo} ${row.año_min === row.año_max ? row.año_min : row.año_min + '-' + row.año_max}`;
+  return `Vehículo: ${veh}\nGrupo BCI: ${row.grupo || 'N/D'}\nLTH: ${row.lth || 'N/D'}\nHi-Tec: ${row.hitec || 'N/D'}\nAGM: ${row.agm_bat || 'N/D'}\nConfianza: ${row.confianza || 'N/D'}${row.nota ? '\nNota: ' + row.nota : ''}`;
+}
+function quoteText(row) {
+  const veh = `${row.marca} ${row.modelo} ${row.año_min === row.año_max ? row.año_min : row.año_min + '-' + row.año_max}`;
+  const picks = [row.lth, row.hitec, row.agm_bat].filter(Boolean).join(', ');
+  return encodeURIComponent(`Cotización rápida LTH Apodaca\n\nVehículo: ${veh}\nGrupo BCI: ${row.grupo || 'N/D'}\nOpciones: ${picks}${row.nota ? '\nNota: ' + row.nota : ''}\n¿Me apoyan con existencia e instalación?`);
+}
+function renderResults(rows) {
+  document.getElementById('kpiResultados').textContent = rows.length;
+  const el = document.getElementById('resultados');
+  if (!rows.length) {
+    el.innerHTML = `
+      <div class="empty">
+        <h3 style="margin:0 0 10px; font-family:'Syne',sans-serif;">No encontré coincidencias</h3>
+        <div>Prueba con otra forma de escribir el vehículo o consulta por WhatsApp para validación física.</div>
+        <div class="actions" style="justify-content:center;">
+          <a class="btn primary" target="_blank" href="https://wa.me/528100000000?text=Hola%2C%20no%20encontr%C3%A9%20mi%20veh%C3%ADculo%20en%20el%20cotizador%20y%20quiero%20apoyo.">Consultar por WhatsApp</a>
+        </div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = rows.slice(0, 12).map((row, i) => {
+    const vehTitle = `${row.marca} ${row.modelo}`;
+    const vehSub = row.año_min === row.año_max ? `Año ${row.año_min}` : `Años ${row.año_min} a ${row.año_max}`;
+    const agmReq = (row.agm || '').toUpperCase().includes('SI') || (row.agm || '').toUpperCase().includes('SÍ');
+    const hasBCIChange = !!row.nota;
+    const wa = `https://wa.me/528100000000?text=${quoteText(row)}`;
+    return `
+      <div class="card">
+        <div class="card-head">
+          <div style="flex:1;">
+            <h3>${vehTitle}</h3>
+            <div class="sub">${vehSub} · Grupo BCI: ${row.grupo || 'N/D'}</div>
+            <div class="badges">
+              ${confidenceBadge(row.confianza)}
+              ${agmReq ? '<span class="badge b-red">AGM requerida o recomendable</span>' : '<span class="badge b-blue">Convencional compatible</span>'}
+              <span class="badge b-yellow">Registros base: ${row.total || 1}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="font-weight:700; color:#334155;">Opciones sugeridas</div>
+          <div class="products">
+            ${productCard(row.lth, 'LTH', 'Opción estándar / buena relación costo-beneficio.', 'b-blue', agmReq)}
+            ${productCard(row.hitec, 'Hi-Tec', 'Opción premium con mayor desempeño.', 'b-green', agmReq)}
+            ${productCard(row.agm_bat, 'AGM', 'Opción AGM para vehículos con mayor demanda eléctrica.', 'b-red', agmReq)}
+          </div>
+
+          ${agmReq ? '<div class="notice danger"><b>Atención:</b> este vehículo puede requerir AGM. Instalar una batería convencional puede provocar desempeño deficiente o reclamaciones.</div>' : ''}
+          ${hasBCIChange ? `<div class="notice"><b>Nota técnica:</b> ${row.nota}. Se recomienda validación física antes de instalar.</div>` : ''}
+
+          <div class="actions">
+            <a class="btn primary small" target="_blank" href="${wa}">Abrir WhatsApp</a>
+            <button class="btn secondary small copy-btn" data-index="${i}">Copiar</button>
+            <button class="btn dark small pdf-btn">Exportar PDF</button>
+          </div>
+
+          <textarea class="input quote-area hidden" readonly>${buildQuotePlain(row)}</textarea>
+        </div>
+      </div>`;
+  }).join('');
+
+  el.querySelectorAll('.copy-btn').forEach((btn, i) => {
+    btn.addEventListener('click', async () => {
+      const text = el.querySelectorAll('.quote-area')[i].value;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copiada';
+        setTimeout(() => btn.textContent = 'Copiar', 1200);
+      } catch (e) { alert('No se pudo copiar automáticamente.'); }
+    });
+  });
+  el.querySelectorAll('.pdf-btn').forEach(btn => btn.addEventListener('click', () => window.print()));
+}
+function doSearch() {
+  const marca = document.getElementById('marca').value;
+  const modelo = document.getElementById('modelo').value;
+  const anio = Number(document.getElementById('anio').value || 0);
+  const free = document.getElementById('busquedaLibre').value.trim();
+  let results = [];
+  if (free) results = parseFreeText(free);
+  else {
+    results = COMPAT.filter(x =>
+      (!marca || x.marca === marca) &&
+      (!modelo || x.modelo === modelo) &&
+      (!anio || (anio >= Number(x.año_min) && anio <= Number(x.año_max)))
+    );
+  }
+  renderResults(results);
+}
+document.getElementById('marca').addEventListener('change', updateModelos);
+document.getElementById('modelo').addEventListener('change', updateAnios);
+document.getElementById('btnBuscar').addEventListener('click', doSearch);
+document.getElementById('btnLimpiar').addEventListener('click', () => {
+  document.getElementById('marca').value = '';
+  document.getElementById('busquedaLibre').value = '';
+  fillSelect('modelo', [], 'Selecciona modelo');
+  fillSelect('anio', [], 'Selecciona año');
+  renderResults([]);
+});
+document.getElementById('busquedaLibre').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+document.getElementById('modoVendedor').addEventListener('change', () => {
+  const hasContent = Number(document.getElementById('kpiResultados').textContent) > 0;
+  if (hasContent) doSearch();
+});
+document.getElementById('casco').addEventListener('change', () => { const hasContent = Number(document.getElementById('kpiResultados').textContent) > 0; if (hasContent) doSearch(); });
+document.getElementById('descuento').addEventListener('change', () => { const hasContent = Number(document.getElementById('kpiResultados').textContent) > 0; if (hasContent) doSearch(); });
+buildFilters();
+renderResults([]);
+</script>
+</body>
+</html>
